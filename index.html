@@ -1,0 +1,1491 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دانشنامه جامع ایران‌شناسی | اطلاعات کامل ۳۱ استان ایران</title>
+    <!-- بارگذاری فونت وزیرمتن (Vazirmatn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- آیکون‌های FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- فریم‌ورک Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+        }
+        .iran-pattern {
+            background-color: #0f294a;
+            background-image:
+                radial-gradient(rgba(45, 212, 191, 0.16) 1.25px, transparent 1.25px),
+                radial-gradient(rgba(251, 191, 36, 0.12) 1.25px, #0f294a 1.25px);
+            background-size: 34px 34px;
+            background-position: 0 0, 17px 17px;
+        }
+        .dark .iran-pattern {
+            background-color: #070d19;
+            background-image:
+                radial-gradient(rgba(20, 184, 166, 0.14) 1.25px, transparent 1.25px),
+                radial-gradient(rgba(245, 158, 11, 0.1) 1.25px, #070d19 1.25px);
+        }
+        .province-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .province-card:hover {
+            transform: translateY(-4px);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 antialiased">
+
+    <!-- نوار ناوبری بالا -->
+    <nav class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-tr from-blue-900 via-teal-600 to-amber-500 flex items-center justify-center text-white shadow">
+                        <i class="fa-solid fa-landmark-dome text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                        <h1 class="font-extrabold text-base sm:text-xl bg-gradient-to-l from-blue-900 via-teal-700 to-amber-600 dark:from-teal-300 dark:via-sky-300 dark:to-amber-300 bg-clip-text text-transparent truncate">
+                            دانشنامه جامع ایران‌شناسی
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">
+                            دائرةالمعارف جغرافیا، فرهنگ، پلاک، پیش‌شماره و جاذبه‌های ۳۱ استان ایران
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openCompareModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>مقایسه استان‌ها</span>
+                    </button>
+                    <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-300 transition cursor-pointer" title="تغییر تم روشن / تیره" aria-label="تغییر تم روشن و تیره">
+                        <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هدر و آمار کلان ایران -->
+    <header class="iran-pattern text-white pt-10 pb-20 sm:pt-12 sm:pb-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-blue-950/75 to-slate-900/95 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-7">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-teal-500/20 border border-teal-300/30 text-teal-200 text-xs font-semibold mb-3">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <span>اطلاعات کامل و ساختاریافته سرزمین ایران</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black tracking-tight mb-2.5">
+                    شناخت جامع <span class="text-amber-400">۳۱ استان ایران</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    جستجوی آنی بر پایه نام استان، شهرها، زبان و گویش، سوغات، جاذبه‌ها، کد پلاک خودرو و پیش‌شماره مخابراتی
+                </p>
+            </div>
+
+            <!-- کارت‌های آمار کلان کشور -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-amber-300 text-lg mb-1"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">مساحت کل ایران</div>
+                    <div class="font-extrabold text-sm sm:text-lg mt-0.5">۱,۶۴۸,۱۹۵ <span class="text-xs font-normal">km²</span></div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-sky-300 text-lg mb-1"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">تعداد استان‌ها</div>
+                    <div class="font-extrabold text-sm sm:text-lg mt-0.5">۳۱ استان <span class="text-xs font-normal">(پایتخت: تهران)</span></div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-emerald-300 text-lg mb-1"><i class="fa-solid fa-mountain"></i></div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">میانگین ارتفاع کشور</div>
+                    <div id="avgElevationStat" class="font-extrabold text-sm sm:text-lg mt-0.5">~۱,۲۰۰ <span class="text-xs font-normal">متر</span></div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-rose-300 text-lg mb-1"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">بام ایران (دماوند)</div>
+                    <div class="font-extrabold text-sm sm:text-lg mt-0.5">۵,۶۱۰ <span class="text-xs font-normal">متر</span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <!-- پنل سه سرچ باکس مجزا، فیلتر منطقه‌ای و مرتب‌سازی -->
+        <section aria-label="جستجو و فیلتر استان‌ها" class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 -mt-12 relative z-20 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <!-- سرچ باکس ۱: جستجوی عمومی -->
+                <div class="md:col-span-6">
+                    <label for="generalSearchInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-teal-600 dark:text-teal-400 ml-1"></i>
+                        جستجوی عمومی (نام استان، مرکز، شهرها، گویش، سوغات، جاذبه‌ها)
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="generalSearchInput" oninput="renderProvinces()" placeholder="مثلاً: گیلان، شیراز، کُردی، زعفران، ماسوله..."
+                            class="w-full pr-4 pl-9 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700/80 border border-slate-200 dark:border-slate-600 focus:border-teal-500 focus:bg-white dark:focus:bg-slate-800 outline-none text-sm transition">
+                        <button type="button" id="clearGeneralBtn" onclick="clearInputById('generalSearchInput')" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 cursor-pointer" title="پاک کردن">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- سرچ باکس ۲: جستجوی اختصاصی کد پلاک خودرو -->
+                <div class="md:col-span-3">
+                    <label for="plateSearchInput" class="block text-xs font-bold text-blue-800 dark:text-sky-400 mb-1.5">
+                        <i class="fa-solid fa-car ml-1"></i>
+                        جستجوی کد پلاک خودرو
+                    </label>
+                    <div class="relative flex items-center">
+                        <span class="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-800 text-white text-[9px] font-extrabold px-1.5 py-1 rounded select-none leading-none">
+                            IRAN
+                        </span>
+                        <input type="text" id="plateSearchInput" inputmode="numeric" maxlength="3" oninput="renderProvinces()" placeholder="مثلاً: ۶۲ یا 11"
+                            class="w-full pr-12 pl-8 py-2.5 rounded-xl bg-blue-50/80 dark:bg-slate-700/80 border border-blue-200 dark:border-slate-600 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 outline-none text-sm font-extrabold text-center tracking-wider transition">
+                        <button type="button" id="clearPlateBtn" onclick="clearInputById('plateSearchInput')" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 cursor-pointer" title="پاک کردن">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- سرچ باکس ۳: جستجوی اختصاصی پیش‌شماره تلفن استان -->
+                <div class="md:col-span-3">
+                    <label for="phoneSearchInput" class="block text-xs font-bold text-teal-800 dark:text-teal-400 mb-1.5">
+                        <i class="fa-solid fa-phone-volume ml-1"></i>
+                        جستجوی پیش‌شماره استان
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-hashtag absolute right-3 top-1/2 -translate-y-1/2 text-teal-600 dark:text-teal-400 text-xs"></i>
+                        <input type="text" id="phoneSearchInput" inputmode="numeric" maxlength="4" dir="ltr" oninput="renderProvinces()" placeholder="011 / 11 / ۰۲۱"
+                            class="w-full pr-8 pl-8 py-2.5 rounded-xl bg-teal-50/80 dark:bg-slate-700/80 border border-teal-200 dark:border-slate-600 focus:border-teal-600 focus:bg-white dark:focus:bg-slate-800 outline-none text-sm font-extrabold text-center tracking-wider transition">
+                        <button type="button" id="clearPhoneBtn" onclick="clearInputById('phoneSearchInput')" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 cursor-pointer" title="پاک کردن">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- فیلتر منطقه جغرافیایی و دکمه ریست -->
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">منطقه:</span>
+                    <button type="button" onclick="selectRegion('همه')" data-region="همه" class="region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white shadow-sm transition cursor-pointer">همه (۳۱)</button>
+                    <button type="button" onclick="selectRegion('شمال')" data-region="شمال" class="region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer">شمال</button>
+                    <button type="button" onclick="selectRegion('مرکز')" data-region="مرکز" class="region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer">مرکز</button>
+                    <button type="button" onclick="selectRegion('غرب')" data-region="غرب" class="region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer">غرب</button>
+                    <button type="button" onclick="selectRegion('شرق')" data-region="شرق" class="region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer">شرق</button>
+                    <button type="button" onclick="selectRegion('جنوب')" data-region="جنوب" class="region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer">جنوب</button>
+                </div>
+
+                <button type="button" id="resetAllBtn" onclick="resetAllFilters()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-xs font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>پاک کردن همه فیلترها</span>
+                </button>
+            </div>
+
+            <!-- وضعیت نتایج و گزینه‌های مرتب‌سازی -->
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <div id="statusBarText" class="font-semibold text-slate-700 dark:text-slate-200">در حال بارگذاری ۳۱ استان ایران...</div>
+                <div class="flex items-center gap-2">
+                    <label for="sortSelect" class="font-medium">مرتب‌سازی:</label>
+                    <select id="sortSelect" onchange="renderProvinces()" class="bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 py-1.5 outline-none border border-slate-200 dark:border-slate-600 font-medium cursor-pointer">
+                        <option value="alpha">الفبایی (الف تا ی)</option>
+                        <option value="areaDesc">بیشترین مساحت</option>
+                        <option value="areaAsc">کمترین مساحت</option>
+                        <option value="elevDesc">بیشترین ارتفاع از دریا</option>
+                        <option value="elevAsc">کمترین ارتفاع از دریا</option>
+                        <option value="platesDesc">بیشترین تعداد کد پلاک</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- شبکه کارت‌های ۳۱ استان -->
+        <section aria-label="فهرست استان‌های ایران">
+            <div id="provincesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+            <!-- حالت بدون نتیجه -->
+            <div id="noResultsBox" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                <i class="fa-solid fa-compass-drafting text-5xl text-slate-300 dark:text-slate-600 mb-3"></i>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">نتیجه‌ای با این فیلترها پیدا نشد</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">عبارت جستجو، کد پلاک، پیش‌شماره یا منطقه را تغییر دهید.</p>
+                <button type="button" onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                    نمایش همه ۳۱ استان
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-7">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 text-teal-700 dark:text-teal-400 font-extrabold text-base mb-1.5">
+                <i class="fa-solid fa-mosque"></i>
+                <span>دانشنامه جامع ایران‌شناسی</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                مرجع اطلاعات جغرافیایی، اقلیمی، فرهنگی، پلاک خودرو و پیش‌شماره تلفن ۳۱ استان ایران
+            </p>
+        </div>
+    </footer>
+
+    <!-- مودال جزئیات کامل استان -->
+    <div id="detailModal" onclick="handleBackdropClick(event, 'detail')" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto">
+            <div class="bg-gradient-to-l from-blue-950 via-teal-800 to-teal-700 p-6 sm:p-7 text-white relative">
+                <button type="button" onclick="closeDetailModal(false)" class="absolute left-5 top-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer" title="بستن" aria-label="بستن پنجره جزئیات">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span id="detailRegionBadge" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold"></span>
+                    <span id="detailAreaBadge" class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold"></span>
+                </div>
+                <h2 id="detailTitle" class="text-2xl sm:text-3xl font-black"></h2>
+                <p id="detailSubtitle" class="text-teal-100 text-xs sm:text-sm mt-1"></p>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6 max-h-[76vh] overflow-y-auto">
+                <p id="detailDesc" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-700/40 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 dark:bg-slate-700/40 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700">
+                        <div class="flex items-center gap-2 text-blue-800 dark:text-sky-400 font-bold text-sm mb-3">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                            <span>جغرافیا و ارتفاع</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm">
+                            <li class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">مرکز استان:</span> <span id="detailCapital" class="font-bold"></span></li>
+                            <li class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">مساحت:</span> <span id="detailArea" class="font-bold"></span></li>
+                            <li class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">ارتفاع متوسط:</span> <span id="detailElevation" class="font-bold"></span></li>
+                            <li class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">بلندترین قله:</span> <span id="detailPeak" class="font-bold text-left"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-700/40 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700">
+                        <div class="flex items-center gap-2 text-teal-700 dark:text-teal-400 font-bold text-sm mb-3">
+                            <i class="fa-solid fa-car-side"></i>
+                            <span>پلاک خودرو و پیش‌شماره</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm">
+                            <li class="flex justify-between items-center">
+                                <span class="text-slate-500 dark:text-slate-400">پیش‌شماره تلفن:</span>
+                                <span id="detailPhone" dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-teal-600/15 text-teal-800 dark:text-teal-300 font-black"></span>
+                            </li>
+                            <li>
+                                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">کدهای پلاک:</span>
+                                <div id="detailPlates" class="flex flex-wrap gap-1.5"></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-700/40 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700 sm:col-span-2 lg:col-span-1">
+                        <div class="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-sm mb-3">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                            <span>اقلیم و سفر</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm">
+                            <li><span class="text-slate-500 dark:text-slate-400 block text-xs">آب‌وهوا:</span> <span id="detailClimate" class="font-bold"></span></li>
+                            <li><span class="text-slate-500 dark:text-slate-400 block text-xs">بهترین فصل سفر:</span> <span id="detailSeason" class="font-bold text-emerald-700 dark:text-emerald-400"></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 dark:bg-amber-950/20 p-4 sm:p-5 rounded-2xl border border-amber-200/80 dark:border-amber-800/40">
+                    <div class="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-sm sm:text-base mb-3">
+                        <i class="fa-solid fa-language"></i>
+                        <span>زبان‌ها، گویش‌ها و سوغاتی‌های شاخص</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">زبان و گویش‌ها:</span>
+                            <p id="detailLanguages" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">سوغاتی‌ها و صنایع دستی:</span>
+                            <p id="detailSouvenirs" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base mb-2.5">
+                        <i class="fa-solid fa-city text-teal-600"></i>
+                        <span>شهرهای شاخص استان</span>
+                    </div>
+                    <div id="detailCities" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base mb-2.5">
+                        <i class="fa-solid fa-camera-retro text-rose-500"></i>
+                        <span>جاذبه‌های دیدنی، تاریخی و طبیعی</span>
+                    </div>
+                    <div id="detailAttractions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال مقایسه دو استان -->
+    <div id="compareModal" onclick="handleBackdropClick(event, 'compare')" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto">
+            <div class="bg-gradient-to-l from-amber-600 to-amber-500 p-5 sm:p-6 text-white flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                    <div>
+                        <h3 class="font-extrabold text-lg sm:text-xl">مقایسه تطبیقی دو استان</h3>
+                        <p class="text-xs text-amber-100">مشخصات جغرافیایی، پلاک، پیش‌شماره، اقلیم و فرهنگ دو استان را مقایسه کنید</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCompareModal(false)" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition cursor-pointer" title="بستن" aria-label="بستن پنجره مقایسه">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="compareFirstSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">استان اول:</label>
+                        <select id="compareFirstSelect" onchange="renderComparisonTable()" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-sm font-bold outline-none cursor-pointer"></select>
+                    </div>
+                    <div>
+                        <label for="compareSecondSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">استان دوم:</label>
+                        <select id="compareSecondSelect" onchange="renderComparisonTable()" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-sm font-bold outline-none cursor-pointer"></select>
+                    </div>
+                </div>
+
+                <div id="comparisonTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های کامل و دقیق هر ۳۱ استان ایران
+        const PROVINCES = [
+            {
+                id: 1,
+                name: "آذربایجان شرقی",
+                capital: "تبریز",
+                region: "غرب",
+                area: 45650,
+                elevation: 1350,
+                highestPeak: "قله سهند (۳,۷۰۷ متر)",
+                phoneCode: "041",
+                plates: ["15", "25", "35"],
+                climate: "کوهستانی و سردسیر با تابستان‌های معتدل",
+                bestSeason: "بهار و تابستان",
+                languages: "ترکی آذربایجانی، فارسی، تاتی",
+                souvenirs: "قالی تبریز، قرابیه، نوقا، چرم تبریز، ورنی اهر",
+                description: "آذربایجان شرقی یکی از استان‌های تاریخی، صنعتی و فرهنگی شمال‌غرب ایران به مرکزیت کلان‌شهر تبریز است.",
+                cities: ["تبریز", "مراغه", "مرند", "اهر", "میانه", "بناب", "سراب", "آذرشهر", "جلفا", "کلیبر"],
+                attractions: ["بازار تاریخی تبریز (ثبت جهانی)", "ایل‌گلی تبریز", "روستای صخره‌ای کندوان", "کلیسای سنت استپانوس", "قلعه بابک کلیبر"]
+            },
+            {
+                id: 2,
+                name: "آذربایجان غربی",
+                capital: "ارومیه",
+                region: "غرب",
+                area: 37411,
+                elevation: 1332,
+                highestPeak: "قله اورین خوی (۳,۶۲۲ متر)",
+                phoneCode: "044",
+                plates: ["17", "27", "37"],
+                climate: "کوهستانی سرد و مرطوب با زمستان‌های پربرف",
+                bestSeason: "اواخر بهار تا اوایل پاییز",
+                languages: "ترکی آذربایجانی، کردی (سورانی و کرمانجی)، آشوری و ارمنی",
+                souvenirs: "نقل بیدمشک، عرق بیدمشک، حلوای گردو، عسل طبیعی",
+                description: "آذربایجان غربی تنها استان ایران است که با سه کشور ترکیه، عراق و جمهوری آذربایجان مرز مشترک دارد.",
+                cities: ["ارومیه", "خوی", "بوکان", "مهاباد", "میاندوآب", "سلماس", "پیرانشهر", "نقده", "تکاب", "ماکو"],
+                attractions: ["تخت سلیمان تکاب (ثبت جهانی)", "قره‌کلیسا چالدران (ثبت جهانی)", "دریاچه ارومیه", "غار سهولان مهاباد", "آبشار شلماش سردشت"]
+            },
+            {
+                id: 3,
+                name: "اردبیل",
+                capital: "اردبیل",
+                region: "غرب",
+                area: 17800,
+                elevation: 1351,
+                highestPeak: "قله سبلان (۴,۸۱۱ متر)",
+                phoneCode: "045",
+                plates: ["91"],
+                climate: "کوهستانی بسیار سرد در زمستان و خنک در تابستان",
+                bestSeason: "تابستان و اواخر بهار",
+                languages: "ترکی آذربایجانی، تالشی (عنبران)",
+                souvenirs: "عسل سبلان، حلوای سیاه اردبیل، سرشیر و کره محلی، گلیم عنبران",
+                description: "استان اردبیل با کوه سبلان، چشمه‌های آبگرم سرعین و دشت مغان یکی از مقاصد خنک و سرسبز شمال‌غرب ایران است.",
+                cities: ["اردبیل", "پارس‌آباد", "مشگین‌شهر", "خلخال", "گرمی", "نمین", "بیله‌سوار", "نیر", "سرعین"],
+                attractions: ["بقعه شیخ صفی‌الدین اردبیلی (ثبت جهانی)", "چشمه‌های آبگرم سرعین", "دریاچه شورابیل", "قله سبلان", "پل معلق مشگین‌شهر"]
+            },
+            {
+                id: 4,
+                name: "اصفهان",
+                capital: "اصفهان",
+                region: "مرکز",
+                area: 107029,
+                elevation: 1570,
+                highestPeak: "قله شاهان کوه (۴,۰۴۰ متر)",
+                phoneCode: "031",
+                plates: ["13", "23", "43", "53", "67"],
+                climate: "نیمه‌بیابانی در شرق، معتدل در مرکز و کوهستانی سرد در غرب",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (گویش اصفهانی و کاشانی)، گرجی (فریدون‌شهر)، ارمنی",
+                souvenirs: "گز، پولکی، سوهان عسلی، خاتم‌کاری، میناکاری، قلم‌زنی، فرش کاشان",
+                description: "اصفهان قطب هنر، معماری ایرانی-اسلامی و صنایع دستی کشور است که به «نصف جهان» شهرت دارد.",
+                cities: ["اصفهان", "کاشان", "خمینی‌شهر", "نجف‌آباد", "شاهین‌شهر", "شهرضا", "آران و بیدگل", "گلپایگان", "سمیرم", "نائین"],
+                attractions: ["میدان نقش جهان (ثبت جهانی)", "سی‌وسه‌پل و پل خواجو", "کاخ چهلستون", "باغ فین کاشان", "روستای ابیانه", "کویر مرنجاب"]
+            },
+            {
+                id: 5,
+                name: "البرز",
+                capital: "کرج",
+                region: "مرکز",
+                area: 5122,
+                elevation: 1312,
+                highestPeak: "قله خلنو (۴,۳۷۵ متر)",
+                phoneCode: "026",
+                plates: ["68", "78", "21", "38"],
+                climate: "کوهستانی معتدل و نیمه‌خشک",
+                bestSeason: "بهار و تابستان",
+                languages: "فارسی، تاتی (طالقان و اشتهارد)، مازندرانی و ترکی",
+                souvenirs: "توت خشک و گردوی طالقان، آلوچه برغان، میوه‌های باغی کرج",
+                description: "البرز کوچک‌ترین استان ایران از نظر مساحت است که در دامنه رشته‌کوه البرز و همسایگی تهران قرار دارد.",
+                cities: ["کرج", "فردیس", "کمال‌شهر", "نظرآباد", "هشتگرد", "اشتهارد", "طالقان", "گرمدره"],
+                attractions: ["جاده چالوس و سد امیرکبیر", "روستای تاریخی برغان", "پیست اسکی دیزین", "طبیعت و دریاچه طالقان", "کاخ مروارید"]
+            },
+            {
+                id: 6,
+                name: "ایلام",
+                capital: "ایلام",
+                region: "غرب",
+                area: 20133,
+                elevation: 1330,
+                highestPeak: "قله کان صیفی کبیرکوه (۳,۰۶۲ متر)",
+                phoneCode: "084",
+                plates: ["98"],
+                climate: "کوهستانی معتدل در شمال و گرم و خشک در جنوب و غرب",
+                bestSeason: "بهار (فروردین و اردیبهشت)",
+                languages: "کردی (ایلامی / کلهری)، لری، لکی، عربی",
+                souvenirs: "بژی برساق، کله‌کنجی، روغن حیوانی، گلیم نقش برجسته، عسل کوهی",
+                description: "ایلام ملقب به «عروس زاگرس» با کوه‌های سرسبز، تنگه‌های دیدنی و آثار تمدن کهن در غرب کشور واقع شده است.",
+                cities: ["ایلام", "دهلران", "ایوان", "آبدانان", "دره‌شهر", "مهران", "سرابله", "بدره"],
+                attractions: ["تنگه رازیانه بدره", "قلعه والی ایلام", "دریاچه دوقلوی سیاه گاو", "شهر تاریخی سیمره", "غار زینگان"]
+            },
+            {
+                id: 7,
+                name: "بوشهر",
+                capital: "بوشهر",
+                region: "جنوب",
+                area: 22743,
+                elevation: 18,
+                highestPeak: "قله بیرمی (۱,۹۶۰ متر)",
+                phoneCode: "077",
+                plates: ["48", "58"],
+                climate: "گرم و مرطوب ساحلی با زمستان‌های بسیار مطبوع و بهاری",
+                bestSeason: "آبان تا فروردین",
+                languages: "فارسی (گویش‌های بوشهری و دشتستانی)",
+                souvenirs: "خرما و رطب کبکاب، ارده و حلواارده، ماهی و میگوی خلیج فارس",
+                description: "بوشهر با خط ساحلی طولانی در کرانه خلیج فارس، مرکز مهم انرژی و دارای بافت تاریخی و موسیقی اصیل جنوبی است.",
+                cities: ["بوشهر", "برازجان", "بندر گناوه", "بندر کنگان", "خورموج", "جم", "عسلویه", "بندر دیر", "بندر دیلم"],
+                attractions: ["بافت تاریخی بوشهر", "بندر باستانی سیراف", "پارک ملی دریایی نایبند", "گور دختر دشتستان", "سواحل خلیج فارس"]
+            },
+            {
+                id: 8,
+                name: "تهران",
+                capital: "تهران",
+                region: "مرکز",
+                area: 13692,
+                elevation: 1190,
+                highestPeak: "قله توچال (۳,۹۶۲ متر)",
+                phoneCode: "021",
+                plates: ["11", "22", "33", "44", "55", "66", "77", "88", "99", "10", "20", "30", "40", "50", "60", "70", "80", "90", "21", "38"],
+                climate: "نیمه‌خشک معتدل در دشت و کوهستانی سرد در شمال",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (تهرانی معیار)، مازندرانی (شمیرانات، دماوند و فیروزکوه)",
+                souvenirs: "سوهان شهر ری، سیب دماوند، گردوی لواسان",
+                description: "استان تهران پرجمعیت‌ترین استان و پایتخت سیاسی، اقتصادی و علمی ایران در دامنه جنوبی رشته‌کوه البرز است.",
+                cities: ["تهران", "اسلام‌شهر", "شهریار", "قدس", "ملارد", "ورامین", "پاکدشت", "ری", "رباط‌کریم", "دماوند", "فیروزکوه", "شمیرانات"],
+                attractions: ["کاخ گلستان (ثبت جهانی)", "برج آزادی و برج میلاد", "مجموعه سعدآباد و نیاوران", "موزه ملی ایران", "دربند و توچال", "تنگه واشی"]
+            },
+            {
+                id: 9,
+                name: "چهارمحال و بختیاری",
+                capital: "شهرکرد",
+                region: "غرب",
+                area: 16328,
+                elevation: 2066,
+                highestPeak: "قله زردکوه بختیاری (۴,۲۲۱ متر)",
+                phoneCode: "038",
+                plates: ["71", "81"],
+                climate: "کوهستانی سرد و برفی در زمستان و بسیار خنک در تابستان",
+                bestSeason: "بهار و تابستان",
+                languages: "لری بختیاری، ترکی قشقایی، فارسی (گویش چهارمحالی)",
+                souvenirs: "گز بلداجی، عسل کوهرنگ، کشک و قارا، نمدمالی، چوقای بختیاری",
+                description: "چهارمحال و بختیاری مرتفع‌ترین استان ایران و سرچشمه رودهای بزرگی چون کارون و زاینده‌رود است.",
+                cities: ["شهرکرد", "بروجن", "لردگان", "فرخ‌شهر", "فارسان", "سامان", "چلگرد (کوهرنگ)", "بلداجی"],
+                attractions: ["آبشار شیخ علیخان و تونل کوهرنگ", "دشت لاله‌های واژگون", "پل زمان‌خان سامان", "تالاب چغاخور", "قلعه چالشتر"]
+            },
+            {
+                id: 10,
+                name: "خراسان جنوبی",
+                capital: "بیرجند",
+                region: "شرق",
+                area: 151193,
+                elevation: 1491,
+                highestPeak: "قله نای‌بند طبس (۳,۰۰۹ متر)",
+                phoneCode: "056",
+                plates: ["52"],
+                climate: "گرم و خشک کویری و بیابانی با شب‌های خنک",
+                bestSeason: "اواخر زمستان، بهار و پاییز",
+                languages: "فارسی (گویش‌های بیرجندی، قاینی و طبسی)",
+                souvenirs: "زعفران قاینات، زرشک، عناب، پسته، برک و پارچه‌بافی سنتی",
+                description: "خراسان جنوبی سومین استان پهناور ایران و خاستگاه زرشک و زعفران با کویرها و باغ‌های تاریخی شگفت‌انگیز است.",
+                cities: ["بیرجند", "قاین", "طبس", "فردوس", "نهبندان", "بشرویه", "سرایان", "سربیشه", "درمیان"],
+                attractions: ["باغ اکبریه بیرجند (ثبت جهانی)", "باغ گلشن و کال جنی طبس", "ارگ تاریخی فورگ", "روستای صخره‌ای ماخونیک", "آبگرم مرتضی علی"]
+            },
+            {
+                id: 11,
+                name: "خراسان رضوی",
+                capital: "مشهد",
+                region: "شرق",
+                area: 118851,
+                elevation: 985,
+                highestPeak: "قله شیرباد بینالود (۳,۳۱۰ متر)",
+                phoneCode: "051",
+                plates: ["12", "32", "42", "36", "74"],
+                climate: "سرد و کوهستانی در شمال و معتدل تا خشک در مرکز و جنوب",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (لهجه مشهدی و نیشابوری)، ترکی خراسانی، کردی کرمانجی",
+                souvenirs: "زعفران، زرشک، نبات، فیروزه نیشابور، پوستین، قالی مشهد",
+                description: "خراسان رضوی به مرکزیت کلان‌شهر مشهد، قطب مهم زیارتی، فرهنگی و تاریخی شمال‌شرق ایران است.",
+                cities: ["مشهد", "نیشابور", "سبزوار", "تربت حیدریه", "کاشمر", "قوچان", "تربت جام", "تایباد", "گناباد", "درگز"],
+                attractions: ["حرم مطهر امام رضا (ع)", "آرامگاه فردوسی در توس", "آرامگاه خیام و عطار در نیشابور", "ییلاقات طرقبه و شاندیز", "قنات قصبه گناباد (ثبت جهانی)"]
+            },
+            {
+                id: 12,
+                name: "خراسان شمالی",
+                capital: "بجنورد",
+                region: "شرق",
+                area: 28434,
+                elevation: 1070,
+                highestPeak: "قله شاه‌جهان اسفراین (۳,۰۳۲ متر)",
+                phoneCode: "058",
+                plates: ["26"],
+                climate: "معتدل کوهستانی با تابستان‌های خنک و زمستان‌های سرد",
+                bestSeason: "بهار و تابستان",
+                languages: "کردی کرمانجی، ترکی خراسانی، فارسی، ترکمنی",
+                souvenirs: "شکرپنیر بجنورد، قالی دو روی ترکمن، چارق‌دوزی، انگور و کشمش",
+                description: "خراسان شمالی به دلیل تنوع اقوام کرد، ترک، ترکمن و فارس و طبیعت کوهستانی و جنگلی شناخته می‌شود.",
+                cities: ["بجنورد", "شیروان", "اسفراین", "آشخانه", "جاجرم", "فاروج", "گرمه", "راز و جرگلان"],
+                attractions: ["عمارت مفخم بجنورد", "بش‌قارداش و باباامان", "روستای تاریخی رویین اسفراین", "دره بازخانه", "پارک ملی گلستان"]
+            },
+            {
+                id: 13,
+                name: "خوزستان",
+                capital: "اهواز",
+                region: "جنوب",
+                area: 64055,
+                elevation: 18,
+                highestPeak: "قله کینو (۳,۷۴۷ متر)",
+                phoneCode: "061",
+                plates: ["14", "24", "34"],
+                climate: "گرم و خشک در مناطق مرکزی و گرم و مرطوب در نواحی ساحلی",
+                bestSeason: "آبان تا فروردین",
+                languages: "فارسی (گویش‌های شوشتری، دزفولی و بهبهانی)، عربی خوزستانی، لری بختیاری",
+                souvenirs: "خرما، کلوچه شوشتری و دزفولی، ارده، کپوبافی دزفول، ماهی صبور",
+                description: "خوزستان خاستگاه تمدن کهن عیلام و دارای پرآب‌ترین رودخانه‌های ایران مانند کارون، کرخه و دز است.",
+                cities: ["اهواز", "دزفول", "آبادان", "بندر ماهشهر", "اندیمشک", "خرمشهر", "بهبهان", "ایذه", "شوشتر", "شوش", "شادگان"],
+                attractions: ["سازه‌های آبی شوشتر (ثبت جهانی)", "زیگورات چغازنبیل (ثبت جهانی)", "محوطه باستانی شوش", "پل سفید اهواز", "دریاچه شهیون دزفول", "تالاب شادگان"]
+            },
+            {
+                id: 14,
+                name: "زنجان",
+                capital: "زنجان",
+                region: "غرب",
+                area: 21773,
+                elevation: 1638,
+                highestPeak: "قله بلقیس ماه‌نشان (۳,۳۳۲ متر)",
+                phoneCode: "024",
+                plates: ["87", "97"],
+                climate: "کوهستانی سرد و برفی در زمستان و معتدل در تابستان",
+                bestSeason: "بهار و تابستان",
+                languages: "ترکی آذربایجانی، تاتی (طارم)",
+                souvenirs: "چاقوی زنجان، ملیله‌کاری، چاروق، مسگری، زیتون طارم",
+                description: "زنجان مرکز صنایع دستی فلزی مانند چاقوسازی و ملیله‌کاری و میزبان گنبد تاریخی سلطانیه است.",
+                cities: ["زنجان", "ابهر", "خرمدره", "قیدار", "هیدج", "آب‌بر (طارم)", "ماه‌نشان", "سلطانیه"],
+                attractions: ["گنبد سلطانیه (ثبت جهانی)", "غار کتله‌خور", "رختشوی‌خانه و بازار زنجان", "دودکش جن ماه‌نشان", "موزه مردان نمکی"]
+            },
+            {
+                id: 15,
+                name: "سمنان",
+                capital: "سمنان",
+                region: "مرکز",
+                area: 97491,
+                elevation: 1130,
+                highestPeak: "قله شاهوار شاهرود (۳,۹۴۵ متر)",
+                phoneCode: "023",
+                plates: ["86", "96"],
+                climate: "خشک و بیابانی در جنوب و معتدل کوهستانی در شمال",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی، سمنانی، سنگسری، شهمیرزادی، مازندرانی",
+                souvenirs: "کماچ سمنان، گردو و آلو شهمیرزاد، انگور شاهرود، پسته دامغان",
+                description: "سمنان از استان‌های پهناور ایران است که هم‌زمان دارای زیست‌بوم کویری و جنگل‌های هیرکانی (جنگل ابر) است.",
+                cities: ["سمنان", "شاهرود", "دامغان", "گرمسار", "مهدی‌شهر", "شهمیرزاد", "ایوانکی", "میامی"],
+                attractions: ["جنگل ابر شاهرود (ثبت جهانی)", "مجموعه بسطام و خرقان", "تپه حصار دامغان", "پارک ملی توران", "ییلاق شهمیرزاد"]
+            },
+            {
+                id: 16,
+                name: "سیستان و بلوچستان",
+                capital: "زاهدان",
+                region: "شرق",
+                area: 180726,
+                elevation: 1352,
+                highestPeak: "قله آتشفشانی تفتان (۳,۹۴۱ متر)",
+                phoneCode: "054",
+                plates: ["85", "95"],
+                climate: "گرم و خشک بیابانی در شمال و گرم و مرطوب اقیانوسی در چابهار",
+                bestSeason: "آبان تا فروردین",
+                languages: "بلوچی، فارسی (گویش سیستانی)",
+                souvenirs: "سوزن‌دوزی بلوچی، سکه دوزی، حصیربافی، خرما، میوه‌های گرمسیری چابهار",
+                description: "سیستان و بلوچستان دومین استان پهناور ایران و دارای تنها بندر اقیانوسی کشور (چابهار) و محوطه شهر سوخته است.",
+                cities: ["زاهدان", "زابل", "ایرانشهر", "چابهار", "سراوان", "خاش", "کنارک", "نیک‌شهر", "زهک", "سرباز"],
+                attractions: ["شهر سوخته زابل (ثبت جهانی)", "کوه‌های مریخی چابهار", "تالاب لیپار", "کوه تفتان", "بندر بریس و گواتر"]
+            },
+            {
+                id: 17,
+                name: "فارس",
+                capital: "شیراز",
+                region: "جنوب",
+                area: 122608,
+                elevation: 1486,
+                highestPeak: "قله بل اقلید (۳,۹۴۳ متر)",
+                phoneCode: "071",
+                plates: ["63", "73", "83", "93"],
+                climate: "سردسیر در شمال، معتدل در مرکز و گرم در جنوب",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (لهجه شیرازی و گویش لارستانی)، ترکی قشقایی، لری",
+                souvenirs: "مسقطی لار، کلوچه و یوخه شیراز، فالوده شیرازی، عرقیات و بهارنارنج، خاتم آباده",
+                description: "فارس خاستگاه تمدن ایران باستان و شعر و ادب پارسی با یادگارهای هخامنشی و ساسانی و باغ‌های ایرانی است.",
+                cities: ["شیراز", "مرودشت", "جهرم", "فسا", "کازرون", "داراب", "فیروزآباد", "لار", "آباده", "نورآباد", "اقلید", "سپیدان"],
+                attractions: ["تخت جمشید و پاسارگاد (ثبت جهانی)", "حافظیه و سعدیه", "باغ ارم (ثبت جهانی)", "مسجد نصیرالملک", "بازار وکیل", "آبشار مارگون"]
+            },
+            {
+                id: 18,
+                name: "قزوین",
+                capital: "قزوین",
+                region: "مرکز",
+                area: 15567,
+                elevation: 1278,
+                highestPeak: "قله سیالان الموت (۴,۱۷۵ متر)",
+                phoneCode: "028",
+                plates: ["79", "89"],
+                climate: "سرد و برفی در زمستان و معتدل در بهار و تابستان",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (گویش قزوینی)، ترکی آذربایجانی، تاتی، مراغی",
+                souvenirs: "باقلوای لوزی قزوین، شیرینی پادرازی، پسته قزوین، گیلاس و فندق الموت",
+                description: "قزوین یکی از پایتخت‌های صفویه و مرکز خوشنویسی ایران با آثار تاریخی و منطقه کوهستانی الموت است.",
+                cities: ["قزوین", "الوند", "تاکستان", "آبیک", "اقبالیه", "محمدیه", "بوئین‌زهرا", "معلم‌کلایه (الموت)"],
+                attractions: ["قلعه حسن صباح (الموت)", "دریاچه اوان", "سرای سعدالسلطنه", "کاخ چهلستون قزوین", "مسجد جامع عتیق"]
+            },
+            {
+                id: 19,
+                name: "قم",
+                capital: "قم",
+                region: "مرکز",
+                area: 11526,
+                elevation: 928,
+                highestPeak: "قله پلنگ آبی (۳,۱۵۰ متر)",
+                phoneCode: "025",
+                plates: ["16"],
+                climate: "گرم و خشک نیمه‌بیابانی در دشت و معتدل در مناطق ییلاقی",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (گویش قمی)، ترکی خلجی",
+                souvenirs: "سوهان قم، تسبیح و مهر، انگشتر عقیق، فرش ابریشم قم",
+                description: "استان قم از مراکز مهم مذهبی و حوزوی جهان تشیع و از نقاط کلیدی ارتباطی در مرکز کشور است.",
+                cities: ["قم", "قنوات", "جعفریه", "کهک", "دستجرد", "سلفچگان"],
+                attractions: ["حرم مطهر حضرت معصومه (س)", "مسجد مقدس جمکران", "تیمچه بزرگ بازار قم", "کاروانسرای دیر گچین", "دریاچه نمک حوض سلطان"]
+            },
+            {
+                id: 20,
+                name: "کردستان",
+                capital: "سنندج",
+                region: "غرب",
+                area: 29137,
+                elevation: 1480,
+                highestPeak: "قله شاهو (۳,۳۹۰ متر)",
+                phoneCode: "087",
+                plates: ["51", "61"],
+                climate: "کوهستانی معتدل در بهار و تابستان و سرد و برفی در زمستان",
+                bestSeason: "بهار و تابستان",
+                languages: "کردی (سورانی / اردلانی، هورامی و کلهری)",
+                souvenirs: "نان برنجی و کنجدی، بادام سوخته، نازک‌کاری چوب سنندج، گیوه هورامان، قالی بیجار",
+                description: "کردستان سرزمین موسیقی اصیل، کوهستان‌های زاگرس، دریاچه زریوار و منظر فرهنگی ثبت جهانی اورامانات است.",
+                cities: ["سنندج", "سقز", "مریوان", "بانه", "قروه", "کامیاران", "بیجار", "دیواندره", "دهگلان", "سروآباد"],
+                attractions: ["منظر فرهنگی اورامانات (ثبت جهانی)", "دریاچه زریوار مریوان", "عمارت خسروآباد سنندج", "روستای پالنگان", "غار کرفتو"]
+            },
+            {
+                id: 21,
+                name: "کرمان",
+                capital: "کرمان",
+                region: "شرق",
+                area: 183285,
+                elevation: 1755,
+                highestPeak: "قله هزار (۴,۵۰۱ متر)",
+                phoneCode: "034",
+                plates: ["45", "65", "75"],
+                climate: "تنوع اقلیمی گسترده از کوهستانی سرد تا کویری گرم و خشک",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (گویش کرمانی، رفسنجانی و جیرفتی)",
+                souvenirs: "پسته رفسنجان، زیره کرمان، کلمپه، قاووت، پته دوزی، خرمای بم",
+                description: "کرمان پهناورترین استان ایران و دارای آثار ثبت جهانی شاخصی مانند ارگ بم، باغ شازده ماهان و کلوت‌های شهداد است.",
+                cities: ["کرمان", "سیرجان", "رفسنجان", "جیرفت", "بم", "زرند", "کهنوج", "شهر بابک", "بافت", "ماهان"],
+                attractions: ["ارگ تاریخی بم (ثبت جهانی)", "باغ شازده ماهان (ثبت جهانی)", "کلوت‌های شهداد (ثبت جهانی)", "مجموعه گنجعلی‌خان", "روستای میمند (ثبت جهانی)"]
+            },
+            {
+                id: 22,
+                name: "کرمانشاه",
+                capital: "کرمانشاه",
+                region: "غرب",
+                area: 25009,
+                elevation: 1350,
+                highestPeak: "قله پراو (۳,۴۱۵ متر)",
+                phoneCode: "083",
+                plates: ["19", "29"],
+                climate: "معتدل کوهستانی با چهار فصل متمایز",
+                bestSeason: "بهار و اوایل پاییز",
+                languages: "کردی (کلهری، جافی، هورامی)، لکی، فارسی (گویش کرمانشاهی)",
+                souvenirs: "نان برنجی، کاک، نان خرمایی، روغن حیوانی کرمانشاهی، گیوه",
+                description: "کرمانشاه در غرب کشور با کتیبه جهانی بیستون، طاق‌بستان و غار قوری‌قلعه شناخته می‌شود.",
+                cities: ["کرمانشاه", "اسلام‌آباد غرب", "جوانرود", "کنگاور", "سرپل ذهاب", "سنقر", "هرسین", "صحنه", "پاوه", "روانسر"],
+                attractions: ["کتیبه و محوطه بیستون (ثبت جهانی)", "طاق‌بستان", "معبد آناهیتا کنگاور", "غار قوری‌قلعه پاوه", "سراب نیلوفر"]
+            },
+            {
+                id: 23,
+                name: "کهگیلویه و بویراحمد",
+                capital: "یاسوج",
+                region: "جنوب",
+                area: 15504,
+                elevation: 1810,
+                highestPeak: "قله دنا (۴,۴۰۹ متر)",
+                phoneCode: "074",
+                plates: ["49"],
+                climate: "سردسیری کوهستانی در شمال و شرق و گرمسیری در جنوب و غرب",
+                bestSeason: "بهار و تابستان",
+                languages: "لری (بویراحمدی و بهمئی)، ترکی قشقایی",
+                souvenirs: "عسل کوهی دنا، گیاهان دارویی، کشک و قارا، گلیم و جاجیم",
+                description: "کهگیلویه و بویراحمد با جنگل‌های بلوط زاگرس، رشته‌کوه دنا و آبشارهای فراوان جلوه‌ای طبیعی دارد.",
+                cities: ["یاسوج", "دوگنبدان (گچساران)", "دهدشت", "لیکک", "چرام", "باشت", "سی‌سخت", "لنده"],
+                attractions: ["آبشار یاسوج", "تنگه مهریان و تنگه تامرادی", "سی‌سخت و قله دنا", "آبشار کمردوغ", "دریاچه کوه گل"]
+            },
+            {
+                id: 24,
+                name: "گلستان",
+                capital: "گرگان",
+                region: "شمال",
+                area: 20367,
+                elevation: 155,
+                highestPeak: "قله گاوکشان (۳,۸۱۳ متر)",
+                phoneCode: "017",
+                plates: ["59", "69"],
+                climate: "معتدل مرطوب خزری و نیمه‌خشک در نواحی شمالی",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (گویش گرگانی و کتولی)، مازندرانی، ترکمنی، قزاقی و سیستانی",
+                souvenirs: "قالی و پشتی ترکمن، ابریشم‌بافی، حلوای اماج، نان پادرازی",
+                description: "گلستان در شمال‌شرق ایران با جنگل‌های هیرکانی، دشت‌های ترکمن‌صحرا و برج تاریخی گنبد قابوس شناخته می‌شود.",
+                cities: ["گرگان", "گنبد کاووس", "بندر ترکمن", "علی‌آباد کتول", "آزادشهر", "کردکوی", "کلاله", "آق‌قلا", "مینودشت", "گالیکش"],
+                attractions: ["برج گنبد قابوس (ثبت جهانی)", "جنگل ناهارخوران و النگدره", "پارک ملی گلستان", "آبشار کبودوال", "جزیره آشوراده"]
+            },
+            {
+                id: 25,
+                name: "گیلان",
+                capital: "رشت",
+                region: "شمال",
+                area: 14042,
+                elevation: -7,
+                highestPeak: "قله سماموس (۳,۷۲۰ متر)",
+                phoneCode: "013",
+                plates: ["46", "56", "76"],
+                climate: "معتدل و بسیار مرطوب خزری با بارندگی فراوان",
+                bestSeason: "بهار و پاییز",
+                languages: "گیلکی، تالشی، ترکی آذربایجانی (آستارا)، فارسی",
+                souvenirs: "چای لاهیجان، برنج هاشمی، زیتون رودبار، کلوچه فومن، رشته خوشکار",
+                description: "گیلان در کرانه جنوبی دریای خزر با شالیزارها، جنگل‌ها، تالاب انزلی و بافت تاریخی ماسوله و قلعه رودخان شناخته می‌شود.",
+                cities: ["رشت", "بندر انزلی", "لاهیجان", "لنگرود", "تالش", "آستارا", "صومعه‌سرا", "رودسر", "فومن", "رودبار", "ماسال", "شفت"],
+                attractions: ["روستای تاریخی ماسوله", "قلعه رودخان فومن", "تالاب بین‌المللی انزلی", "ییلاقات ماسال", "گردنه حیران", "شیطان‌کوه لاهیجان"]
+            },
+            {
+                id: 26,
+                name: "لرستان",
+                capital: "خرم‌آباد",
+                region: "غرب",
+                area: 28294,
+                elevation: 1147,
+                highestPeak: "قله سن‌بران اشترانکوه (۴,۱۵۰ متر)",
+                phoneCode: "066",
+                plates: ["31", "41"],
+                climate: "مدیترانه‌ای و کوهستانی معتدل و پرآب",
+                bestSeason: "بهار (فروردین و اردیبهشت)",
+                languages: "لری (خرم‌آبادی، بروجردی، بختیاری)، لکی",
+                souvenirs: "عسل اشترانکوه، کلوچه بروجردی، روغن حیوانی، ورشوسازی بروجرد، جاجیم",
+                description: "لرستان در زاگرس مرکزی با دره‌های عمیق، آبشارهای متعدد، قلعه فلک‌الافلاک و دریاچه گهر شناخته می‌شود.",
+                cities: ["خرم‌آباد", "بروجرد", "دورود", "کوهدشت", "الیگودرز", "نورآباد (دلفان)", "ازنا", "الشتر", "پلدختر"],
+                attractions: ["قلعه فلک‌الافلاک خرم‌آباد", "دریاچه گهر دورود", "آبشار بیشه و آب‌سفید", "تنگه شیرز کوهدشت", "پل تاریخی کشکان"]
+            },
+            {
+                id: 27,
+                name: "مازندران",
+                capital: "ساری",
+                region: "شمال",
+                area: 23842,
+                elevation: 135,
+                highestPeak: "قله دماوند (۵,۶۱۰ متر)",
+                phoneCode: "011",
+                plates: ["62", "72", "82", "92"],
+                climate: "معتدل و مرطوب خزری در جلگه و سرد کوهستانی در ارتفاعات البرز",
+                bestSeason: "بهار و پاییز (و تابستان در ییلاقات)",
+                languages: "مازندرانی (طبری)، فارسی",
+                souvenirs: "برنج طارم، مرکبات، کلوچه و کوکی، رشته به رشته، صنایع چوب",
+                description: "مازندران میان دریای خزر و رشته‌کوه البرز قرار دارد و قله دماوند و باغ عباس‌آباد بهشهر از جلوه‌های شاخص آن هستند.",
+                cities: ["ساری", "بابل", "آمل", "قائم‌شهر", "بهشهر", "چالوس", "نوشهر", "تنکابن", "رامسر", "بابلسر", "نور", "محمودآباد", "کلاردشت"],
+                attractions: ["باغ عباس‌آباد بهشهر (ثبت جهانی)", "چشمه‌های باداب سورت", "دریاچه ولشت کلاردشت", "جنگل‌های دوهزار و سه‌هزار", "تله‌کابین رامسر", "نمک‌آبرود"]
+            },
+            {
+                id: 28,
+                name: "مرکزی",
+                capital: "اراک",
+                region: "مرکز",
+                area: 29127,
+                elevation: 1708,
+                highestPeak: "قله شهباز شازند (۳,۳۸۸ متر)",
+                phoneCode: "086",
+                plates: ["47", "57"],
+                climate: "سرد و خشک کوهستانی در زمستان و معتدل در تابستان",
+                bestSeason: "بهار و پاییز",
+                languages: "فارسی (گویش اراکی، محلاتی و تفرشی)، ترکی خلجی، لری",
+                souvenirs: "فرش دستباف ساروق و اراک، انار ساوه، گل و گیاه محلات، جوزقند نراق",
+                description: "استان مرکزی در قلب ایران با فعالیت‌های صنعتی، فرش دستباف و جاذبه‌هایی مانند تالاب میقان و غار چال‌نخجیر شناخته می‌شود.",
+                cities: ["اراک", "ساوه", "خمین", "محلات", "دلیجان", "شازند", "تفرش", "آشتیان", "کمیجان", "نراق"],
+                attractions: ["بازار تاریخی اراک", "تالاب میقان", "غار چال‌نخجیر دلیجان", "سرچشمه محلات", "کاروانسرای دودهک"]
+            },
+            {
+                id: 29,
+                name: "هرمزگان",
+                capital: "بندرعباس",
+                region: "جنوب",
+                area: 70697,
+                elevation: 9,
+                highestPeak: "قله تشگر هماگ (۳,۲۶۷ متر)",
+                phoneCode: "076",
+                plates: ["84", "94"],
+                climate: "گرم و مرطوب ساحلی با زمستان‌های بسیار دلپذیر",
+                bestSeason: "آبان تا فروردین",
+                languages: "فارسی (گویش بندری و بستکی)، بلوچی، عربی",
+                souvenirs: "صنایع دریایی، گلابتون‌دوزی، برقع، خرما و مرکبات میناب، ادویه",
+                description: "هرمزگان در کرانه خلیج فارس و تنگه هرمز با جزایر قشم، کیش، هرمز و هنگام و جنگل‌های حرا شناخته می‌شود.",
+                cities: ["بندرعباس", "میناب", "قشم", "کیش", "بندر لنگه", "رودان", "حاجی‌آباد", "جاسک", "بستک", "پارسیان"],
+                attractions: ["دره ستارگان و جنگل حرا قشم", "جزیره هرمز", "جزیره کیش", "جزیره هنگام", "حمام گله‌داری بندرعباس"]
+            },
+            {
+                id: 30,
+                name: "همدان",
+                capital: "همدان",
+                region: "غرب",
+                area: 19368,
+                elevation: 1850,
+                highestPeak: "قله یخچال الوند (۳,۵۸۰ متر)",
+                phoneCode: "081",
+                plates: ["18", "28"],
+                climate: "کوهستانی سرد و برفی در زمستان و خنک و دلپذیر در تابستان",
+                bestSeason: "بهار و تابستان",
+                languages: "فارسی (گویش همدانی و ملایری)، ترکی آذربایجانی، لری، لکی",
+                souvenirs: "سفال لالجین، گردوی تویسرکان، انگور و کشمش ملایر، کماج و برساق",
+                description: "همدان (هگمتانه باستان) در دامنه کوه الوند با غار علیصدر، آرامگاه بوعلی‌سینا و سفالگری لالجین شناخته می‌شود.",
+                cities: ["همدان", "ملایر", "نهاوند", "تویسرکان", "اسدآباد", "کبودرآهنگ", "بهار", "رزن", "لالجین"],
+                attractions: ["غار علیصدر", "آرامگاه بوعلی‌سینا و باباطاهر", "تپه باستانی هگمتانه", "کتیبه‌های گنج‌نامه", "شهر سفال لالجین"]
+            },
+            {
+                id: 31,
+                name: "یزد",
+                capital: "یزد",
+                region: "مرکز",
+                area: 76469,
+                elevation: 1216,
+                highestPeak: "قله شیرکوه (۴,۰۷۵ متر)",
+                phoneCode: "035",
+                plates: ["54", "64"],
+                climate: "گرم و خشک کویری با زمستان‌های معتدل",
+                bestSeason: "اواخر زمستان، بهار و پاییز",
+                languages: "فارسی (گویش یزدی و اردکانی)، دری زرتشتی",
+                souvenirs: "قطاب، باقلوا، پشمک، حاجی بادام، ترمه یزد، زیلوی میبد، سفال",
+                description: "یزد با معماری خشتی، بادگیرها، قنات‌ها و بافت تاریخی ثبت جهانی‌شده خود در مرکز ایران شناخته می‌شود.",
+                cities: ["یزد", "میبد", "اردکان", "بافق", "مهریز", "ابرکوه", "تفت", "هرات (خاتم)", "اشکذر"],
+                attractions: ["بافت تاریخی یزد (ثبت جهانی)", "باغ دولت‌آباد (ثبت جهانی)", "مجموعه امیرچخماق", "نارین قلعه میبد", "سرو کهن ابرکوه"]
+            }
+        ];
+
+        let selectedRegion = "همه";
+
+        // تبدیل اعداد انگلیسی به فارسی
+        function toFaDigits(value) {
+            const map = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+            return String(value).replace(/\d/g, d => map[Number(d)]);
+        }
+
+        // نرمال‌سازی اعداد فارسی و عربی به انگلیسی برای جستجو
+        function toEnDigits(value) {
+            return String(value || "")
+                .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+                .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+                .trim();
+        }
+
+        // مدیریت تم روشن / تیره
+        function initTheme() {
+            try {
+                const saved = localStorage.getItem("iran_encyclopedia_theme");
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const isDark = saved ? saved === "dark" : prefersDark;
+                applyTheme(isDark);
+            } catch (err) {
+                applyTheme(false);
+            }
+        }
+
+        function applyTheme(isDark) {
+            const root = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+            if (isDark) {
+                root.classList.add("dark");
+                if (icon) icon.className = "fa-solid fa-sun text-base";
+            } else {
+                root.classList.remove("dark");
+                if (icon) icon.className = "fa-solid fa-moon text-base";
+            }
+        }
+
+        function toggleTheme() {
+            try {
+                const nextDark = !document.documentElement.classList.contains("dark");
+                applyTheme(nextDark);
+                localStorage.setItem("iran_encyclopedia_theme", nextDark ? "dark" : "light");
+            } catch (err) {
+                applyTheme(!document.documentElement.classList.contains("dark"));
+            }
+        }
+
+        // محاسبه میانگین ارتفاع استان‌ها در هدر
+        function updateAvgElevationStat() {
+            const el = document.getElementById("avgElevationStat");
+            if (!el || PROVINCES.length === 0) return;
+            const sum = PROVINCES.reduce((acc, p) => acc + Number(p.elevation || 0), 0);
+            const avg = Math.round(sum / PROVINCES.length);
+            el.innerHTML = `${toFaDigits(avg.toLocaleString("en-US"))} <span class="text-xs font-normal">متر</span>`;
+        }
+
+        // انتخاب فیلتر منطقه
+        function selectRegion(region) {
+            selectedRegion = region;
+            document.querySelectorAll(".region-filter-btn").forEach(btn => {
+                const active = btn.getAttribute("data-region") === region;
+                btn.className = active
+                    ? "region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white shadow-sm transition cursor-pointer"
+                    : "region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer";
+            });
+            renderProvinces();
+        }
+
+        function clearInputById(id) {
+            const input = document.getElementById(id);
+            if (input) {
+                input.value = "";
+                input.focus();
+            }
+            renderProvinces();
+        }
+
+        function resetAllFilters() {
+            const gInput = document.getElementById("generalSearchInput");
+            const pInput = document.getElementById("plateSearchInput");
+            const phInput = document.getElementById("phoneSearchInput");
+            if (gInput) gInput.value = "";
+            if (pInput) pInput.value = "";
+            if (phInput) phInput.value = "";
+            selectedRegion = "همه";
+            document.querySelectorAll(".region-filter-btn").forEach(btn => {
+                const active = btn.getAttribute("data-region") === "همه";
+                btn.className = active
+                    ? "region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white shadow-sm transition cursor-pointer"
+                    : "region-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-600 transition cursor-pointer";
+            });
+            renderProvinces();
+        }
+
+        function getRegionBadgeClass(region) {
+            switch (region) {
+                case "شمال":
+                    return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300";
+                case "جنوب":
+                    return "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300";
+                case "شرق":
+                    return "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300";
+                case "غرب":
+                    return "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300";
+                case "مرکز":
+                    return "bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300";
+                default:
+                    return "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200";
+            }
+        }
+
+        // فیلتر، مرتب‌سازی و رندر کارت‌های استان‌ها
+        function renderProvinces() {
+            const grid = document.getElementById("provincesGrid");
+            const noResults = document.getElementById("noResultsBox");
+            const statusBar = document.getElementById("statusBarText");
+            const resetBtn = document.getElementById("resetAllBtn");
+
+            if (!grid) return;
+
+            const generalRaw = document.getElementById("generalSearchInput")?.value.trim().toLowerCase() || "";
+            const generalNorm = toEnDigits(generalRaw).toLowerCase();
+            const plateQuery = toEnDigits(document.getElementById("plateSearchInput")?.value || "");
+            const phoneQuery = toEnDigits(document.getElementById("phoneSearchInput")?.value || "");
+            const sortType = document.getElementById("sortSelect")?.value || "alpha";
+
+            document.getElementById("clearGeneralBtn")?.classList.toggle("hidden", generalRaw.length === 0);
+            document.getElementById("clearPlateBtn")?.classList.toggle("hidden", plateQuery.length === 0);
+            document.getElementById("clearPhoneBtn")?.classList.toggle("hidden", phoneQuery.length === 0);
+
+            const hasAnyFilter = generalRaw.length > 0 || plateQuery.length > 0 || phoneQuery.length > 0 || selectedRegion !== "همه";
+            if (resetBtn) {
+                resetBtn.classList.toggle("hidden", !hasAnyFilter);
+                resetBtn.classList.toggle("inline-flex", hasAnyFilter);
+            }
+
+            const matched = PROVINCES.filter(prov => {
+                if (selectedRegion !== "همه" && prov.region !== selectedRegion) {
+                    return false;
+                }
+
+                if (plateQuery.length > 0) {
+                    const plateHit = prov.plates.some(code => code.includes(plateQuery));
+                    if (!plateHit) return false;
+                }
+
+                if (phoneQuery.length > 0) {
+                    const provNoZero = prov.phoneCode.replace(/^0+/, "");
+                    const queryNoZero = phoneQuery.replace(/^0+/, "");
+                    const phoneHit =
+                        prov.phoneCode.includes(phoneQuery) ||
+                        (queryNoZero.length > 0 && provNoZero.includes(queryNoZero));
+                    if (!phoneHit) return false;
+                }
+
+                if (generalRaw.length > 0) {
+                    const hay = [
+                        prov.name,
+                        prov.capital,
+                        prov.region,
+                        prov.phoneCode,
+                        prov.climate,
+                        prov.bestSeason,
+                        prov.languages,
+                        prov.souvenirs,
+                        prov.highestPeak,
+                        prov.description,
+                        ...prov.plates,
+                        ...prov.cities,
+                        ...prov.attractions
+                    ]
+                        .join(" ")
+                        .toLowerCase();
+                    if (!hay.includes(generalRaw) && !(generalNorm && hay.includes(generalNorm))) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            matched.sort((a, b) => {
+                if (sortType === "alpha") return a.name.localeCompare(b.name, "fa");
+                if (sortType === "areaDesc") return b.area - a.area;
+                if (sortType === "areaAsc") return a.area - b.area;
+                if (sortType === "elevDesc") return b.elevation - a.elevation;
+                if (sortType === "elevAsc") return a.elevation - b.elevation;
+                if (sortType === "platesDesc") return b.plates.length - a.plates.length;
+                return 0;
+            });
+
+            if (statusBar) {
+                statusBar.textContent = `نمایش ${toFaDigits(matched.length)} استان از ${toFaDigits(PROVINCES.length)} استان ایران`;
+            }
+
+            if (matched.length === 0) {
+                grid.innerHTML = "";
+                if (noResults) noResults.classList.remove("hidden");
+                return;
+            }
+
+            if (noResults) noResults.classList.add("hidden");
+
+            grid.innerHTML = matched
+                .map(prov => {
+                    const orderedPlates = [...prov.plates];
+                    if (plateQuery.length > 0) {
+                        orderedPlates.sort((a, b) => {
+                            const aMatch = a.includes(plateQuery) ? 1 : 0;
+                            const bMatch = b.includes(plateQuery) ? 1 : 0;
+                            return bMatch - aMatch;
+                        });
+                    }
+
+                    const phoneHighlighted = phoneQuery.length > 0;
+
+                    const plateBadges = orderedPlates
+                        .slice(0, 4)
+                        .map(code => {
+                            const isMatch = plateQuery.length > 0 && code.includes(plateQuery);
+                            const cls = isMatch
+                                ? "bg-amber-400 text-slate-950 border-amber-600 ring-2 ring-amber-400/60 font-black scale-105"
+                                : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-blue-800/40 dark:border-slate-600 font-extrabold";
+                            return `<span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[11px] transition ${cls}">${toFaDigits(code)}</span>`;
+                        })
+                        .join("");
+
+                    const extraPlateCount = orderedPlates.length > 4
+                        ? `<span class="text-[10px] text-slate-400 self-center">+${toFaDigits(orderedPlates.length - 4)}</span>`
+                        : "";
+
+                    return `
+                        <article onclick="openDetailModal(${prov.id})" class="province-card cursor-pointer bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-sm hover:shadow-xl overflow-hidden flex flex-col justify-between group">
+                            <div>
+                                <div class="h-1.5 bg-gradient-to-l from-blue-900 via-teal-600 to-amber-500"></div>
+                                <div class="p-4 sm:p-5">
+                                    <div class="flex items-start justify-between gap-2 mb-3">
+                                        <div class="min-w-0">
+                                            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition truncate">
+                                                ${prov.name}
+                                            </h3>
+                                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
+                                                <i class="fa-solid fa-location-dot text-rose-500"></i>
+                                                <span>مرکز: <strong class="text-slate-700 dark:text-slate-200">${prov.capital}</strong></span>
+                                            </p>
+                                        </div>
+                                        <span class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${getRegionBadgeClass(prov.region)}">
+                                            ${prov.region}
+                                        </span>
+                                    </div>
+
+                                    <div class="space-y-1.5 text-xs bg-slate-50 dark:bg-slate-700/40 p-3 rounded-xl border border-slate-100 dark:border-slate-700/80">
+                                        <div class="flex justify-between gap-2">
+                                            <span class="text-slate-400">مساحت:</span>
+                                            <span class="font-bold text-slate-700 dark:text-slate-200">${toFaDigits(prov.area.toLocaleString("en-US"))} km²</span>
+                                        </div>
+                                        <div class="flex justify-between gap-2">
+                                            <span class="text-slate-400">ارتفاع متوسط:</span>
+                                            <span class="font-bold text-slate-700 dark:text-slate-200">${toFaDigits(prov.elevation.toLocaleString("en-US"))} متر</span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="text-slate-400">پیش‌شماره:</span>
+                                            <span dir="ltr" class="${phoneHighlighted ? "px-2 py-0.5 rounded-md bg-teal-600 text-white font-black shadow-xs" : "font-extrabold text-teal-700 dark:text-teal-400"}">
+                                                ${toFaDigits(prov.phoneCode)}
+                                            </span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="text-slate-400">کد پلاک:</span>
+                                            <div class="flex flex-wrap gap-1 justify-end max-w-[165px]">
+                                                ${plateBadges}
+                                                ${extraPlateCount}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-3 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                                        <p class="truncate">
+                                            <i class="fa-solid fa-language text-indigo-500 ml-1"></i>
+                                            <span class="text-slate-400">گویش:</span> ${prov.languages}
+                                        </p>
+                                        <p class="truncate">
+                                            <i class="fa-solid fa-cloud-sun text-amber-500 ml-1"></i>
+                                            <span class="text-slate-400">اقلیم:</span> ${prov.climate}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="px-4 sm:px-5 py-2.5 bg-slate-50/80 dark:bg-slate-800/90 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-teal-700 dark:text-teal-400 group-hover:bg-teal-600 group-hover:text-white transition">
+                                <span>مشاهده اطلاعات کامل</span>
+                                <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                            </div>
+                        </article>
+                    `;
+                })
+                .join("");
+        }
+
+        // مودال جزئیات کامل استان با پشتیبانی از History API
+        function openDetailModal(id) {
+            const prov = PROVINCES.find(item => item.id === id);
+            if (!prov) return;
+
+            document.getElementById("detailTitle").textContent = `استان ${prov.name}`;
+            document.getElementById("detailSubtitle").textContent = `مرکز استان: ${prov.capital} | بلندترین قله: ${prov.highestPeak}`;
+            document.getElementById("detailRegionBadge").textContent = `منطقه ${prov.region} ایران`;
+            document.getElementById("detailAreaBadge").textContent = `مساحت: ${toFaDigits(prov.area.toLocaleString("en-US"))} کیلومتر مربع`;
+
+            document.getElementById("detailDesc").textContent = prov.description;
+            document.getElementById("detailCapital").textContent = prov.capital;
+            document.getElementById("detailArea").textContent = `${toFaDigits(prov.area.toLocaleString("en-US"))} کیلومتر مربع`;
+            document.getElementById("detailElevation").textContent = `${toFaDigits(prov.elevation.toLocaleString("en-US"))} متر`;
+            document.getElementById("detailPeak").textContent = prov.highestPeak;
+
+            document.getElementById("detailPhone").textContent = toFaDigits(prov.phoneCode);
+            document.getElementById("detailPlates").innerHTML = prov.plates
+                .map(code => `
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border-2 border-blue-800 dark:border-sky-500 text-xs font-black text-slate-800 dark:text-white">
+                        <span class="w-1.5 h-3.5 bg-blue-800 ml-1.5 rounded-xs"></span>
+                        ایران ${toFaDigits(code)}
+                    </span>
+                `)
+                .join("");
+
+            document.getElementById("detailClimate").textContent = prov.climate;
+            document.getElementById("detailSeason").textContent = prov.bestSeason;
+            document.getElementById("detailLanguages").textContent = prov.languages;
+            document.getElementById("detailSouvenirs").textContent = prov.souvenirs;
+
+            document.getElementById("detailCities").innerHTML = prov.cities
+                .map(city => `<span class="px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/50 text-xs font-semibold">${city}</span>`)
+                .join("");
+
+            document.getElementById("detailAttractions").innerHTML = prov.attractions
+                .map(attr => `
+                    <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200/70 dark:border-slate-700 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-star text-amber-500 text-xs shrink-0"></i>
+                        <span>${attr}</span>
+                    </div>
+                `)
+                .join("");
+
+            document.getElementById("detailModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+
+            try {
+                if (!history.state || history.state.iranModal !== "detail") {
+                    history.pushState({ iranModal: "detail", provinceId: id }, "");
+                }
+            } catch (err) {
+                // نادیده گرفتن خطای احتمالی History API در محیط‌های محدود
+            }
+        }
+
+        function closeDetailModal(fromPopState = false) {
+            const modal = document.getElementById("detailModal");
+            if (!modal || modal.classList.contains("hidden")) return;
+
+            modal.classList.add("hidden");
+            document.body.style.overflow = "auto";
+
+            try {
+                if (!fromPopState && history.state && history.state.iranModal === "detail") {
+                    history.back();
+                }
+            } catch (err) {
+                // نادیده گرفتن خطای احتمالی History API
+            }
+        }
+
+        // مودال مقایسه دو استان
+        function populateCompareOptions() {
+            const s1 = document.getElementById("compareFirstSelect");
+            const s2 = document.getElementById("compareSecondSelect");
+            if (!s1 || !s2) return;
+
+            const sorted = [...PROVINCES].sort((a, b) => a.name.localeCompare(b.name, "fa"));
+            const html = sorted.map(p => `<option value="${p.id}">${p.name} (مرکز: ${p.capital})</option>`).join("");
+            s1.innerHTML = html;
+            s2.innerHTML = html;
+
+            s1.value = "4";
+            s2.value = "27";
+            renderComparisonTable();
+        }
+
+        function openCompareModal() {
+            const modal = document.getElementById("compareModal");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            renderComparisonTable();
+
+            try {
+                if (!history.state || history.state.iranModal !== "compare") {
+                    history.pushState({ iranModal: "compare" }, "");
+                }
+            } catch (err) {
+                // نادیده گرفتن خطای احتمالی History API
+            }
+        }
+
+        function closeCompareModal(fromPopState = false) {
+            const modal = document.getElementById("compareModal");
+            if (!modal || modal.classList.contains("hidden")) return;
+
+            modal.classList.add("hidden");
+            document.body.style.overflow = "auto";
+
+            try {
+                if (!fromPopState && history.state && history.state.iranModal === "compare") {
+                    history.back();
+                }
+            } catch (err) {
+                // نادیده گرفتن خطای احتمالی History API
+            }
+        }
+
+        function renderComparisonTable() {
+            const container = document.getElementById("comparisonTableContainer");
+            const id1 = Number(document.getElementById("compareFirstSelect")?.value);
+            const id2 = Number(document.getElementById("compareSecondSelect")?.value);
+            if (!container) return;
+
+            const p1 = PROVINCES.find(p => p.id === id1) || PROVINCES[0];
+            const p2 = PROVINCES.find(p => p.id === id2) || PROVINCES[1];
+
+            const rows = [
+                { label: "مرکز استان", v1: p1.capital, v2: p2.capital },
+                { label: "منطقه جغرافیایی", v1: p1.region, v2: p2.region },
+                {
+                    label: "مساحت",
+                    v1: `${toFaDigits(p1.area.toLocaleString("en-US"))} کیلومتر مربع`,
+                    v2: `${toFaDigits(p2.area.toLocaleString("en-US"))} کیلومتر مربع`
+                },
+                {
+                    label: "ارتفاع متوسط",
+                    v1: `${toFaDigits(p1.elevation.toLocaleString("en-US"))} متر`,
+                    v2: `${toFaDigits(p2.elevation.toLocaleString("en-US"))} متر`
+                },
+                { label: "بلندترین قله", v1: p1.highestPeak, v2: p2.highestPeak },
+                { label: "پیش‌شماره تلفن", v1: toFaDigits(p1.phoneCode), v2: toFaDigits(p2.phoneCode) },
+                {
+                    label: "کدهای پلاک خودرو",
+                    v1: p1.plates.map(c => toFaDigits(c)).join(" ، "),
+                    v2: p2.plates.map(c => toFaDigits(c)).join(" ، ")
+                },
+                { label: "آب‌وهوا", v1: p1.climate, v2: p2.climate },
+                { label: "بهترین فصل سفر", v1: p1.bestSeason, v2: p2.bestSeason },
+                { label: "زبان و گویش‌ها", v1: p1.languages, v2: p2.languages },
+                { label: "سوغاتی‌های شاخص", v1: p1.souvenirs, v2: p2.souvenirs }
+            ];
+
+            container.innerHTML = `
+                <table class="w-full text-xs sm:text-sm border-collapse rounded-2xl overflow-hidden">
+                    <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100">
+                            <th class="p-3 text-right font-extrabold border-b border-slate-200 dark:border-slate-600 w-36 sm:w-44">شاخص</th>
+                            <th class="p-3 text-center font-extrabold border-b border-slate-200 dark:border-slate-600 text-teal-800 dark:text-teal-300">${p1.name}</th>
+                            <th class="p-3 text-center font-extrabold border-b border-slate-200 dark:border-slate-600 text-blue-800 dark:text-sky-300">${p2.name}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                        ${rows
+                            .map(r => `
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30">
+                                    <td class="p-3 font-bold text-slate-600 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/50">${r.label}</td>
+                                    <td class="p-3 text-center font-medium">${r.v1}</td>
+                                    <td class="p-3 text-center font-medium">${r.v2}</td>
+                                </tr>
+                            `)
+                            .join("")}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function handleBackdropClick(event, type) {
+            if (event.target !== event.currentTarget) return;
+            if (type === "detail") closeDetailModal(false);
+            if (type === "compare") closeCompareModal(false);
+        }
+
+        // پشتیبانی از دکمه Back گوشی و مرورگر
+        window.addEventListener("popstate", () => {
+            try {
+                const detailModal = document.getElementById("detailModal");
+                const compareModal = document.getElementById("compareModal");
+                if (detailModal && !detailModal.classList.contains("hidden")) {
+                    closeDetailModal(true);
+                }
+                if (compareModal && !compareModal.classList.contains("hidden")) {
+                    closeCompareModal(true);
+                }
+            } catch (err) {
+                // ایمن‌سازی رویداد popstate
+            }
+        });
+
+        // پشتیبانی از کلید Escape در دسکتاپ
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeDetailModal(false);
+                closeCompareModal(false);
+            }
+        });
+
+        // اجرای ایمن و فوری در ابتدای اسکریپت برای اطمینان از بارگذاری ۳۱ استان
+        try {
+            initTheme();
+            updateAvgElevationStat();
+            renderProvinces();
+            populateCompareOptions();
+        } catch (err) {
+            const fallbackGrid = document.getElementById("provincesGrid");
+            const fallbackStatus = document.getElementById("statusBarText");
+            if (fallbackStatus) {
+                fallbackStatus.textContent = "نمایش مستقیم ۳۱ استان ایران";
+            }
+            if (fallbackGrid && Array.isArray(PROVINCES)) {
+                fallbackGrid.innerHTML = PROVINCES.map(p => `
+                    <div onclick="openDetailModal(${p.id})" class="cursor-pointer bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4">
+                        <h3 class="font-extrabold text-base">${p.name}</h3>
+                        <p class="text-xs text-slate-500 mt-1">مرکز: ${p.capital} | پیش‌شماره: ${toFaDigits(p.phoneCode)}</p>
+                    </div>
+                `).join("");
+            }
+        }
+    </script>
+</body>
+</html>
+```
