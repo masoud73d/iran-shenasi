@@ -113,6 +113,7 @@
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     جستجوی آنی بر پایه نام استان، شهرها، زبان و گویش، سوغات، جاذبه‌ها، کد پلاک خودرو و پیش‌شماره مخابراتی
                 </p>
+                <p class="mt-2 text-[11px] text-teal-100/90 leading-relaxed">پیش‌شماره‌های موبایل زیر مربوط به تخصیص منطقه‌ای همراه اول هستند؛ کدهای 0910 و 0990 تا 0996 سراسری‌اند.</p>
             </div>
 
             <!-- کارت‌های آمار کلان کشور -->
@@ -183,11 +184,11 @@
                 <div class="md:col-span-3">
                     <label for="phoneSearchInput" class="block text-xs font-bold text-teal-800 dark:text-teal-400 mb-1.5">
                         <i class="fa-solid fa-phone-volume ml-1"></i>
-                        جستجوی پیش‌شماره استان
+                        جستجوی پیش‌شماره موبایل یا تلفن ثابت
                     </label>
                     <div class="relative">
                         <i class="fa-solid fa-hashtag absolute right-3 top-1/2 -translate-y-1/2 text-teal-600 dark:text-teal-400 text-xs"></i>
-                        <input type="text" id="phoneSearchInput" inputmode="numeric" maxlength="4" dir="ltr" oninput="renderProvinces()" placeholder="011 / 11 / ۰۲۱"
+                        <input type="text" id="phoneSearchInput" inputmode="numeric" maxlength="5" dir="ltr" oninput="renderProvinces()" placeholder="0911 / 0912 / 0913"
                             class="w-full pr-8 pl-8 py-2.5 rounded-xl bg-teal-50/80 dark:bg-slate-700/80 border border-teal-200 dark:border-slate-600 focus:border-teal-600 focus:bg-white dark:focus:bg-slate-800 outline-none text-sm font-extrabold text-center tracking-wider transition">
                         <button type="button" id="clearPhoneBtn" onclick="clearInputById('phoneSearchInput')" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 cursor-pointer" title="پاک کردن">
                             <i class="fa-solid fa-circle-xmark"></i>
@@ -299,8 +300,12 @@
                         </div>
                         <ul class="space-y-2.5 text-xs sm:text-sm">
                             <li class="flex justify-between items-center">
-                                <span class="text-slate-500 dark:text-slate-400">پیش‌شماره تلفن:</span>
+                                <span class="text-slate-500 dark:text-slate-400">کد تلفن ثابت:</span>
                                 <span id="detailPhone" dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-teal-600/15 text-teal-800 dark:text-teal-300 font-black"></span>
+                            </li>
+                            <li class="flex justify-between items-center gap-3">
+                                <span class="text-slate-500 dark:text-slate-400">پیش‌شماره موبایل (همراه اول):</span>
+                                <span id="detailMobilePrefixes" dir="ltr" class="text-teal-700 dark:text-teal-300 font-black text-left"></span>
                             </li>
                             <li>
                                 <span class="text-slate-500 dark:text-slate-400 block mb-1.5">کدهای پلاک:</span>
@@ -402,6 +407,7 @@
                 elevation: 1350,
                 highestPeak: "قله سهند (۳,۷۰۷ متر)",
                 phoneCode: "041",
+                mobilePrefixes: ["0914"],
                 plates: ["15", "25", "35"],
                 climate: "کوهستانی و سردسیر با تابستان‌های معتدل",
                 bestSeason: "بهار و تابستان",
@@ -420,6 +426,7 @@
                 elevation: 1332,
                 highestPeak: "قله اورین خوی (۳,۶۲۲ متر)",
                 phoneCode: "044",
+                mobilePrefixes: ["0914"],
                 plates: ["17", "27", "37"],
                 climate: "کوهستانی سرد و مرطوب با زمستان‌های پربرف",
                 bestSeason: "اواخر بهار تا اوایل پاییز",
@@ -438,6 +445,7 @@
                 elevation: 1351,
                 highestPeak: "قله سبلان (۴,۸۱۱ متر)",
                 phoneCode: "045",
+                mobilePrefixes: ["0914"],
                 plates: ["91"],
                 climate: "کوهستانی بسیار سرد در زمستان و خنک در تابستان",
                 bestSeason: "تابستان و اواخر بهار",
@@ -456,6 +464,7 @@
                 elevation: 1570,
                 highestPeak: "قله شاهان کوه (۴,۰۴۰ متر)",
                 phoneCode: "031",
+                mobilePrefixes: ["0913"],
                 plates: ["13", "23", "43", "53", "67"],
                 climate: "نیمه‌بیابانی در شرق، معتدل در مرکز و کوهستانی سرد در غرب",
                 bestSeason: "بهار و پاییز",
@@ -474,6 +483,7 @@
                 elevation: 1312,
                 highestPeak: "قله خلنو (۴,۳۷۵ متر)",
                 phoneCode: "026",
+                mobilePrefixes: ["0912","0919"],
                 plates: ["68", "78", "21", "38"],
                 climate: "کوهستانی معتدل و نیمه‌خشک",
                 bestSeason: "بهار و تابستان",
@@ -492,6 +502,7 @@
                 elevation: 1330,
                 highestPeak: "قله کان صیفی کبیرکوه (۳,۰۶۲ متر)",
                 phoneCode: "084",
+                mobilePrefixes: ["0918"],
                 plates: ["98"],
                 climate: "کوهستانی معتدل در شمال و گرم و خشک در جنوب و غرب",
                 bestSeason: "بهار (فروردین و اردیبهشت)",
@@ -510,6 +521,7 @@
                 elevation: 18,
                 highestPeak: "قله بیرمی (۱,۹۶۰ متر)",
                 phoneCode: "077",
+                mobilePrefixes: ["0917"],
                 plates: ["48", "58"],
                 climate: "گرم و مرطوب ساحلی با زمستان‌های بسیار مطبوع و بهاری",
                 bestSeason: "آبان تا فروردین",
@@ -528,6 +540,7 @@
                 elevation: 1190,
                 highestPeak: "قله توچال (۳,۹۶۲ متر)",
                 phoneCode: "021",
+                mobilePrefixes: ["0912","0919"],
                 plates: ["11", "22", "33", "44", "55", "66", "77", "88", "99", "10", "20", "30", "40", "50", "60", "70", "80", "90", "21", "38"],
                 climate: "نیمه‌خشک معتدل در دشت و کوهستانی سرد در شمال",
                 bestSeason: "بهار و پاییز",
@@ -546,6 +559,7 @@
                 elevation: 2066,
                 highestPeak: "قله زردکوه بختیاری (۴,۲۲۱ متر)",
                 phoneCode: "038",
+                mobilePrefixes: ["0913"],
                 plates: ["71", "81"],
                 climate: "کوهستانی سرد و برفی در زمستان و بسیار خنک در تابستان",
                 bestSeason: "بهار و تابستان",
@@ -564,6 +578,7 @@
                 elevation: 1491,
                 highestPeak: "قله نای‌بند طبس (۳,۰۰۹ متر)",
                 phoneCode: "056",
+                mobilePrefixes: ["0915"],
                 plates: ["52"],
                 climate: "گرم و خشک کویری و بیابانی با شب‌های خنک",
                 bestSeason: "اواخر زمستان، بهار و پاییز",
@@ -582,6 +597,7 @@
                 elevation: 985,
                 highestPeak: "قله شیرباد بینالود (۳,۳۱۰ متر)",
                 phoneCode: "051",
+                mobilePrefixes: ["0915"],
                 plates: ["12", "32", "42", "36", "74"],
                 climate: "سرد و کوهستانی در شمال و معتدل تا خشک در مرکز و جنوب",
                 bestSeason: "بهار و پاییز",
@@ -600,6 +616,7 @@
                 elevation: 1070,
                 highestPeak: "قله شاه‌جهان اسفراین (۳,۰۳۲ متر)",
                 phoneCode: "058",
+                mobilePrefixes: ["0915"],
                 plates: ["26"],
                 climate: "معتدل کوهستانی با تابستان‌های خنک و زمستان‌های سرد",
                 bestSeason: "بهار و تابستان",
@@ -618,6 +635,7 @@
                 elevation: 18,
                 highestPeak: "قله کینو (۳,۷۴۷ متر)",
                 phoneCode: "061",
+                mobilePrefixes: ["0916"],
                 plates: ["14", "24", "34"],
                 climate: "گرم و خشک در مناطق مرکزی و گرم و مرطوب در نواحی ساحلی",
                 bestSeason: "آبان تا فروردین",
@@ -636,6 +654,7 @@
                 elevation: 1638,
                 highestPeak: "قله بلقیس ماه‌نشان (۳,۳۳۲ متر)",
                 phoneCode: "024",
+                mobilePrefixes: ["0912","0919"],
                 plates: ["87", "97"],
                 climate: "کوهستانی سرد و برفی در زمستان و معتدل در تابستان",
                 bestSeason: "بهار و تابستان",
@@ -654,6 +673,7 @@
                 elevation: 1130,
                 highestPeak: "قله شاهوار شاهرود (۳,۹۴۵ متر)",
                 phoneCode: "023",
+                mobilePrefixes: ["0912","0919"],
                 plates: ["86", "96"],
                 climate: "خشک و بیابانی در جنوب و معتدل کوهستانی در شمال",
                 bestSeason: "بهار و پاییز",
@@ -672,6 +692,7 @@
                 elevation: 1352,
                 highestPeak: "قله آتشفشانی تفتان (۳,۹۴۱ متر)",
                 phoneCode: "054",
+                mobilePrefixes: ["0915"],
                 plates: ["85", "95"],
                 climate: "گرم و خشک بیابانی در شمال و گرم و مرطوب اقیانوسی در چابهار",
                 bestSeason: "آبان تا فروردین",
@@ -690,6 +711,7 @@
                 elevation: 1486,
                 highestPeak: "قله بل اقلید (۳,۹۴۳ متر)",
                 phoneCode: "071",
+                mobilePrefixes: ["0917"],
                 plates: ["63", "73", "83", "93"],
                 climate: "سردسیر در شمال، معتدل در مرکز و گرم در جنوب",
                 bestSeason: "بهار و پاییز",
@@ -708,6 +730,7 @@
                 elevation: 1278,
                 highestPeak: "قله سیالان الموت (۴,۱۷۵ متر)",
                 phoneCode: "028",
+                mobilePrefixes: ["0912","0919"],
                 plates: ["79", "89"],
                 climate: "سرد و برفی در زمستان و معتدل در بهار و تابستان",
                 bestSeason: "بهار و پاییز",
@@ -726,6 +749,7 @@
                 elevation: 928,
                 highestPeak: "قله پلنگ آبی (۳,۱۵۰ متر)",
                 phoneCode: "025",
+                mobilePrefixes: ["0912","0919"],
                 plates: ["16"],
                 climate: "گرم و خشک نیمه‌بیابانی در دشت و معتدل در مناطق ییلاقی",
                 bestSeason: "بهار و پاییز",
@@ -744,6 +768,7 @@
                 elevation: 1480,
                 highestPeak: "قله شاهو (۳,۳۹۰ متر)",
                 phoneCode: "087",
+                mobilePrefixes: ["0918"],
                 plates: ["51", "61"],
                 climate: "کوهستانی معتدل در بهار و تابستان و سرد و برفی در زمستان",
                 bestSeason: "بهار و تابستان",
@@ -762,6 +787,7 @@
                 elevation: 1755,
                 highestPeak: "قله هزار (۴,۵۰۱ متر)",
                 phoneCode: "034",
+                mobilePrefixes: ["0913"],
                 plates: ["45", "65", "75"],
                 climate: "تنوع اقلیمی گسترده از کوهستانی سرد تا کویری گرم و خشک",
                 bestSeason: "بهار و پاییز",
@@ -780,6 +806,7 @@
                 elevation: 1350,
                 highestPeak: "قله پراو (۳,۴۱۵ متر)",
                 phoneCode: "083",
+                mobilePrefixes: ["0918"],
                 plates: ["19", "29"],
                 climate: "معتدل کوهستانی با چهار فصل متمایز",
                 bestSeason: "بهار و اوایل پاییز",
@@ -798,6 +825,7 @@
                 elevation: 1810,
                 highestPeak: "قله دنا (۴,۴۰۹ متر)",
                 phoneCode: "074",
+                mobilePrefixes: ["0917"],
                 plates: ["49"],
                 climate: "سردسیری کوهستانی در شمال و شرق و گرمسیری در جنوب و غرب",
                 bestSeason: "بهار و تابستان",
@@ -816,6 +844,7 @@
                 elevation: 155,
                 highestPeak: "قله گاوکشان (۳,۸۱۳ متر)",
                 phoneCode: "017",
+                mobilePrefixes: ["0911"],
                 plates: ["59", "69"],
                 climate: "معتدل مرطوب خزری و نیمه‌خشک در نواحی شمالی",
                 bestSeason: "بهار و پاییز",
@@ -834,6 +863,7 @@
                 elevation: -7,
                 highestPeak: "قله سماموس (۳,۷۲۰ متر)",
                 phoneCode: "013",
+                mobilePrefixes: ["0911"],
                 plates: ["46", "56", "76"],
                 climate: "معتدل و بسیار مرطوب خزری با بارندگی فراوان",
                 bestSeason: "بهار و پاییز",
@@ -852,6 +882,7 @@
                 elevation: 1147,
                 highestPeak: "قله سن‌بران اشترانکوه (۴,۱۵۰ متر)",
                 phoneCode: "066",
+                mobilePrefixes: ["0916"],
                 plates: ["31", "41"],
                 climate: "مدیترانه‌ای و کوهستانی معتدل و پرآب",
                 bestSeason: "بهار (فروردین و اردیبهشت)",
@@ -870,6 +901,7 @@
                 elevation: 135,
                 highestPeak: "قله دماوند (۵,۶۱۰ متر)",
                 phoneCode: "011",
+                mobilePrefixes: ["0911"],
                 plates: ["62", "72", "82", "92"],
                 climate: "معتدل و مرطوب خزری در جلگه و سرد کوهستانی در ارتفاعات البرز",
                 bestSeason: "بهار و پاییز (و تابستان در ییلاقات)",
@@ -888,6 +920,7 @@
                 elevation: 1708,
                 highestPeak: "قله شهباز شازند (۳,۳۸۸ متر)",
                 phoneCode: "086",
+                mobilePrefixes: ["0918"],
                 plates: ["47", "57"],
                 climate: "سرد و خشک کوهستانی در زمستان و معتدل در تابستان",
                 bestSeason: "بهار و پاییز",
@@ -906,6 +939,7 @@
                 elevation: 9,
                 highestPeak: "قله تشگر هماگ (۳,۲۶۷ متر)",
                 phoneCode: "076",
+                mobilePrefixes: ["0917"],
                 plates: ["84", "94"],
                 climate: "گرم و مرطوب ساحلی با زمستان‌های بسیار دلپذیر",
                 bestSeason: "آبان تا فروردین",
@@ -924,6 +958,7 @@
                 elevation: 1850,
                 highestPeak: "قله یخچال الوند (۳,۵۸۰ متر)",
                 phoneCode: "081",
+                mobilePrefixes: ["0918"],
                 plates: ["18", "28"],
                 climate: "کوهستانی سرد و برفی در زمستان و خنک و دلپذیر در تابستان",
                 bestSeason: "بهار و تابستان",
@@ -942,6 +977,7 @@
                 elevation: 1216,
                 highestPeak: "قله شیرکوه (۴,۰۷۵ متر)",
                 phoneCode: "035",
+                mobilePrefixes: ["0913"],
                 plates: ["54", "64"],
                 climate: "گرم و خشک کویری با زمستان‌های معتدل",
                 bestSeason: "اواخر زمستان، بهار و پاییز",
@@ -1107,7 +1143,8 @@
                     const queryNoZero = phoneQuery.replace(/^0+/, "");
                     const phoneHit =
                         prov.phoneCode.includes(phoneQuery) ||
-                        (queryNoZero.length > 0 && provNoZero.includes(queryNoZero));
+                        prov.mobilePrefixes.some(code => code.includes(phoneQuery)) ||
+                        (queryNoZero.length > 0 && (provNoZero.includes(queryNoZero) || prov.mobilePrefixes.some(code => code.replace(/^0+/, "").includes(queryNoZero))));
                     if (!phoneHit) return false;
                 }
 
@@ -1117,6 +1154,7 @@
                         prov.capital,
                         prov.region,
                         prov.phoneCode,
+                        ...prov.mobilePrefixes,
                         prov.climate,
                         prov.bestSeason,
                         prov.languages,
@@ -1217,10 +1255,12 @@
                                             <span class="font-bold text-slate-700 dark:text-slate-200">${toFaDigits(prov.elevation.toLocaleString("en-US"))} متر</span>
                                         </div>
                                         <div class="flex justify-between items-center gap-2">
-                                            <span class="text-slate-400">پیش‌شماره:</span>
-                                            <span dir="ltr" class="${phoneHighlighted ? "px-2 py-0.5 rounded-md bg-teal-600 text-white font-black shadow-xs" : "font-extrabold text-teal-700 dark:text-teal-400"}">
-                                                ${toFaDigits(prov.phoneCode)}
-                                            </span>
+                                            <span class="text-slate-400">کد تلفن ثابت:</span>
+                                            <span dir="ltr" class="font-extrabold text-slate-700 dark:text-slate-200">${toFaDigits(prov.phoneCode)}</span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="text-slate-400">موبایل (همراه اول):</span>
+                                            <span dir="ltr" class="${phoneHighlighted ? "px-2 py-0.5 rounded-md bg-teal-600 text-white font-black shadow-xs" : "font-extrabold text-teal-700 dark:text-teal-400"}">${prov.mobilePrefixes.map(toFaDigits).join("، ")}</span>
                                         </div>
                                         <div class="flex justify-between items-center gap-2">
                                             <span class="text-slate-400">کد پلاک:</span>
@@ -1271,6 +1311,7 @@
             document.getElementById("detailPeak").textContent = prov.highestPeak;
 
             document.getElementById("detailPhone").textContent = toFaDigits(prov.phoneCode);
+            document.getElementById("detailMobilePrefixes").textContent = prov.mobilePrefixes.map(toFaDigits).join("، ");
             document.getElementById("detailPlates").innerHTML = prov.plates
                 .map(code => `
                     <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border-2 border-blue-800 dark:border-sky-500 text-xs font-black text-slate-800 dark:text-white">
@@ -1397,7 +1438,8 @@
                     v2: `${toFaDigits(p2.elevation.toLocaleString("en-US"))} متر`
                 },
                 { label: "بلندترین قله", v1: p1.highestPeak, v2: p2.highestPeak },
-                { label: "پیش‌شماره تلفن", v1: toFaDigits(p1.phoneCode), v2: toFaDigits(p2.phoneCode) },
+                { label: "کد تلفن ثابت", v1: toFaDigits(p1.phoneCode), v2: toFaDigits(p2.phoneCode) },
+                { label: "پیش‌شماره موبایل (همراه اول)", v1: p1.mobilePrefixes.map(toFaDigits).join("، "), v2: p2.mobilePrefixes.map(toFaDigits).join("، ") },
                 {
                     label: "کدهای پلاک خودرو",
                     v1: p1.plates.map(c => toFaDigits(c)).join(" ، "),
